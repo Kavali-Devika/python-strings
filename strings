@@ -1,0 +1,208 @@
+'''word = input("Enter string:")
+print(word[::-1])'''
+
+'''word = input("Enter String : ")
+print("".join(reversed(word))) '''
+
+'''“join() converts the elements of an iterable into a string”
+
+👉 It means:
+
+iterable = something that gives elements one by one (like list, tuple, set, string, reversed object, etc.).
+
+join() takes each element of that iterable (must be strings) and concatenates them into one big string, with whatever separator you give before .join().'''
+
+'''string = input("Enter Palindrome :")
+palindrome = "".join(reversed(string))
+print(palindrome == string)''' 
+
+'''
+string = input("Enter Palindrome :")
+print(string == string[::-1])
+''' 
+
+
+#The continue statement is used to skip the rest of the code in the current iteration of a loop and immediately go to the next iteration.
+
+'''word = input("Enter word :")
+vowels_count = 0
+consonants_count = 0
+for i in word:
+    if i=="a" or i=="e" or i=="i" or i=="o" or i=="u" or i=="A" or i=="E" or i=="I" or i=="O" or i=="U":
+        vowels_count+=1 
+    else:
+        if i == " ": 
+            continue
+        else:
+            consonants_count+=1 
+print("Vowels_count :"+str(vowels_count))
+print("Consonants_count :"+str(consonants_count))''' 
+
+'''string = input("Enter String :")
+for i in string:
+    if i==" ":
+        continue 
+    else:
+        print(i,end="")'''
+        
+'''string = input("Enter sentence :")
+print("".join(i for i in string if i != " "))'''
+
+
+
+'''string = input("Enter string : ")
+a = ""
+seen = ""
+for i in string:
+    if i not in seen:
+        a = a+i+":"+str(string.count(i))+" "
+        seen+=i
+print(a)
+print(seen)'''
+
+
+#Intermediate level 
+
+'''sen = input("Enter sentence :")
+split_words = sen.split()
+long_word = ""
+long_word = split_words[0]
+for i in split_words:
+    if len(i) > len(long_word):
+        long_word = i 
+print(long_word)'''
+        
+#Anagram meaning
+
+'''👉 Two words are called anagrams if they use the same characters with the same frequency, but arranged in a different order.''' 
+'''word1 = input("Enter anagram :")
+word2 = input("Enter anagram :")
+print("".join(sorted(word1)))
+print("".join(sorted(word1)))
+print(sorted(word1)==sorted(word2))''' 
+
+'''👉 sorted() is a built-in Python function that takes any iterable (like string, list, tuple, set, dictionary) and returns a new list of the elements arranged in sorted (ascending/descending) order.
+
+⚡ Important: sorted() always returns a list, even if the input is a string, tuple, or set.'''
+
+'''word = input("Enter word : ")
+no_duplicate_word = ""
+for i in word:
+    if i not in no_duplicate_word:
+        no_duplicate_word+=i 
+print(no_duplicate_word)''' 
+
+'''sen = input("Enter sen :")
+split_words = sen.split()
+capatilize_sen = ""
+for i in split_words:
+    length_i = len(i)-1
+    capatilize_sen += i[0].capitalize()+i[1:length_i]+i[length_i].capitalize()+" "
+print(capatilize_sen)''' 
+
+'''sen = input("Enter Sen : ")
+split_words = sen.split() 
+capitalize_sen = ""
+for i in split_words:
+    if len(i) == 1 :
+        capitalize_sen += i.upper()+" "
+    else:
+        capitalize_sen += i[0].upper()+i[1:-1]+i[-1].upper()+" "
+print(capitalize_sen.strip())'''
+
+'''string = input("Enter string : ")
+sub_string = input("Enter sub_string :")
+count = 0 
+for i in range(len(string)-len(sub_string)+1):
+    if (string[i:i+len(sub_string)]==sub_string):
+        count += 1 
+print(count)''' 
+
+'''string = input("Enter String : ")
+rotation_string = input("Enter String :")
+if (len(string)==len(rotation_string) and rotation_string in (string+string)):
+    print("True")
+else:
+    print("False")'''
+    
+    
+'''string = input("Enter string : ")
+for i in string:
+    if string.count(i) < 2 :
+        print(i)
+        break 
+            '''
+'''string = input("Enter String : ")
+run_length = ""
+duplicates = ""
+for i in string:
+    if i not in duplicates:
+        run_length += i+str(string.count(i))  
+        duplicates += i  
+print(run_length) '''     
+
+
+
+'''string = input("Enter string: ")  #pwwkew #longest substring without repeating characters
+
+longest_sub_string = ""
+current = ""
+for i in string:
+    if i in current:
+        current = current[current.index(i)+1:]
+    current += i 
+    if len(current) > len(longest_sub_string):
+        longest_sub_string = current 
+print(longest_sub_string)
+print(len(longest_sub_string))'''
+
+   
+
+
+    
+'''string = input("Enter String : ") #eceba 
+k = int(input("Enter K :"))
+long_sub_string = ""
+current = ""
+for i in string:
+    current += i 
+    while len(set(current)) > k :
+        current = current[1:]
+    if len(current) > len(long_sub_string):
+        long_sub_string =current
+        
+print(long_sub_string)''' 
+
+
+#odd palindrome   babad
+
+'''string = input("Enter Palindrome : ")
+longest_substring_palindrome = ""
+for i in range(len(string)):
+    left = i 
+    right = i 
+    while left >= 0 and right < len(string) and string[left]==string[right]:
+        current = string[left:right+1]
+        if len(current) > len(longest_substring_palindrome):
+            longest_substring_palindrome = current 
+        
+        left -=  1
+        right += 1 
+print(longest_substring_palindrome)
+'''
+
+#even palindrome 
+'''string = input("Enter Palindrome : ")
+longest_substring_palindrome = ""
+for i in range(len(string)):
+    left = i 
+    right = i +1
+    while left >= 0 and right < len(string) and string[left]==string[right]:
+        current = string[left:right+1]
+        if len(current) > len(longest_substring_palindrome):
+            longest_substring_palindrome = current 
+        
+        left -=  1
+        right += 1 
+print(longest_substring_palindrome)'''
+
